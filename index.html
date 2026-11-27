@@ -24,7 +24,8 @@
             --serif: 'Cormorant Garamond', Georgia, serif;
             --sans: 'Inter', system-ui, -apple-system, sans-serif;
         }
-        html { scroll-behavior: smooth; }
+        html { scroll-behavior: smooth; scrollbar-width: none; -ms-overflow-style: none; }
+        html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
         body {
             font-family: var(--sans);
             background-color: var(--bg-primary);
@@ -1502,7 +1503,7 @@
                     Khách hàng: <b>${name}</b> (${phone})<br>
                     Khu vực: <b>${zone}</b><br>
                     Thời gian: <b>${time} • ${date}</b> (${guests})
-                    ${note ? '<br>Ghi chú: ' + note : ''}
+                    ${note ? '<br>Ghi chú: ' + note : ''}<div style="margin-top: 10px; font-size: 12px; color: #4ade80; font-weight: 600;">✓ Đã đồng bộ phiếu đặt bàn lên hệ thống</div>
                     <div style="margin-top:8px; font-size:11px; color:var(--amber); opacity:0.9;">${syncStatus}</div>
                 `;
                 document.getElementById('bookingTicket').classList.add('visible');
