@@ -1474,6 +1474,14 @@
                 const guests = document.getElementById('resGuests').value;
                 const note = document.getElementById('resNote').value.trim();
                 const code = 'BH-' + Math.floor(1000 + Math.random() * 9000);
+                const BOOKING_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxIYATFZyxsiRGp0pcua-mqte4nDOfYmnPyYuxC-sj-UWx34K3JPBUHMuOBN9tQEmU/exec';
+
+                fetch(BOOKING_ENDPOINT, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ code, name, phone, zone, date, time, guests, note })
+                }).catch(() => {});
 
                 let syncStatus = 'Chế độ Demo (dán link Formspree/Google Sheets vào BOOKING_ENDPOINT để gửi thật)';
                 if (BOOKING_ENDPOINT) {
